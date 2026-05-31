@@ -1,0 +1,25 @@
+
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <app-post-form5
+            (NewPost)="OnNewPost($event)"
+            [EditPost]="Getedit"
+            (UpdateObj)="Onupdate($event)"
+            ></app-post-form5>
+        </div>
+    </div>
+    <div class="row" *ngIf="postArr.length>0 else nopostfound">
+        <div class="col-md-4" *ngFor="let post of postArr">
+            <app-post-card5
+            [Post]="post"
+            (EdiObj)="OnEdit($event)"
+            (Removeid)="OnRemove($event)"
+            ></app-post-card5>
+        </div>
+    </div>
+</div>
+<ng-template #nopostfound>
+    <p class="alert alert-info">post not found....?</p>
+</ng-template>

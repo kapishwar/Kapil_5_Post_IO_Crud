@@ -1,0 +1,18 @@
+
+
+<mat-card class="mt-4">
+    <mat-card-title>
+       🌟 {{Post.title}}
+    </mat-card-title>
+    <mat-card-content>
+       🗨️    {{Post.content}}
+    </mat-card-content>
+    <mat-card-actions class="d-flex justify-content-between">
+        <button 
+        (click)="OnEdit(Post)"
+        mat-flat-button color="primary">Edit</button>
+        <button 
+        (click)="OnREmove(Post.id)"
+        mat-flat-button color="warn">Remove</button>
+    </mat-card-actions>
+</mat-card>
